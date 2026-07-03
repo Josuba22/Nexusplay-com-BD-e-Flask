@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Catálogo - Nexusplay</title>
+  </head>
+
+  <body>
+    <h1>Catálogo de Filmes</h1>
+    <a href="/novo-filme"> + Adicionar Novo Filme</a>
+    <br /><br />
+
+    <table border="1">
+      <tr>
+        <th>ID</th>
+        <th>Título</th>
+        <th>Categoria</th>
+        <th>Imagem</th>
+        <th>Ações</th>
+      </tr>
+      <!-- Loop para percorrer os filmes vindos do banco de dados -->
+      {% for filme in filmes %}
+      <tr>
+        <td>{{ filme.id }}</td>
+        <td>{{ filme.titulo }}</td>
+        <td>{{ filme.categoria }}</td>
+        <td>{{ filme.imagem }}</td>
+        <td>
+          <!-- Links passando o ID do filme na rota -->
+          <a href="/editar-filme/{{ filme.id }}">Editar</a> |
+          <a
+            href="/excluir-filme/{{ filme.id }}"
+            onclick="return confirm('Deseja realmente excluir?');"
+            >Excluir</a
+          >
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+    <br />
+    <a href="/">Voltar para a Home</a>
+  </body>
+
+</html>

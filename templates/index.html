@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nexusplay - Assista Filmes e Séries</title>
+    <!-- Conectando o CSS com a rota do Flask -->
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+
+  <body>
+    <header>
+      <img
+        src="{{ url_for('static', filename='logo-nexusplay.png') }}"
+        alt="Logo Nexusplay"
+        class="logo"
+      />
+      <nav>
+        <ul>
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="/catalogo">Catálogo de Filmes</a></li>
+          <li><a href="#planos">Planos</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Seção Início -->
+      <section id="inicio" class="hero">
+        <h1>Filmes, séries e muito mais. Sem limites.</h1>
+        <p>Assista onde quiser. Cancele quando quiser. [1]</p>
+        <button class="btn-assinar">Assine Agora</button>
+      </section>
+
+      <!-- Seção Planos com o ID correto -->
+      <section id="planos" class="planos-section">
+        <h2>Nossos Planos [1]</h2>
+        <div class="cards-planos">
+          <div class="card">
+            <h3>Básico [1]</h3>
+            <p>Resolução 720p. 1 Tela. [1]</p>
+            <h2>R$ 19,90/mês [1]</h2>
+          </div>
+          <div class="card">
+            <h3>Padrão [1]</h3>
+            <p>Resolução 1080p. 2 Telas. [1]</p>
+            <h2>R$ 39,90/mês [1]</h2>
+          </div>
+        </div>
+      </section>
+
+      <!-- Seção Contato -->
+      <section id="contato" class="contato-section">
+        <h2>Fale Conosco [1]</h2>
+        <p>Precisa de ajuda? Entre em contato com nosso suporte. [1]</p>
+      </section>
+    </main>
+
+    <!-- Estrutura do Chatbot -->
+    <button id="btn-chatbot" class="btn-chat">💬 Ajuda</button>
+    <div id="janela-chatbot" class="hidden">
+      <div class="chat-header">
+        <span>Assistente IA Nexus</span>
+        <button id="btn-fechar-chat">X</button>
+      </div>
+      <div id="area-mensagens">
+        <p>
+          <strong>IA:</strong> Olá! 👋 Sou a IA da Nexusplay. Como posso te
+          ajudar hoje? [1]
+        </p>
+      </div>
+      <div class="chat-input">
+        <input
+          type="text"
+          id="input-mensagem"
+          placeholder="Digite sua mensagem..."
+        />
+        <button id="btn-enviar-msg">Enviar</button>
+      </div>
+    </div>
+
+    <!-- Conectando o JS com a rota do Flask -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+  </body>
+
+</html>
